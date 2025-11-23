@@ -17,7 +17,7 @@ export default function Login() {
 
     try {
       await login(email, password)
-      
+
       // Get user from localStorage to navigate based on role
       const userData = JSON.parse(localStorage.getItem('user') || '{}')
       if (userData.role === 'Admin' || userData.role === 'Moderator') {
@@ -40,7 +40,7 @@ export default function Login() {
         {/* Logo & Title */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full mb-4">
-            <span className="text-3xl">⚡</span>
+            <span className="text-3xl font-bold text-white">EV</span>
           </div>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
             EV Data Marketplace
@@ -52,7 +52,7 @@ export default function Login() {
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
             <div className="flex items-center gap-2">
-              <span>❌</span>
+              <span>⚠️</span>
               <span>{error}</span>
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function Login() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-              placeholder="••••••••"
+              placeholder="Nhập mật khẩu"
               required
               disabled={loading}
             />
@@ -111,7 +111,7 @@ export default function Login() {
 
         {/* Demo Accounts */}
         <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-          <p className="text-sm font-semibold text-blue-900 mb-3">🧪 Tài khoản demo:</p>
+          <p className="text-sm font-semibold text-blue-900 mb-3">🎯 Tài khoản demo:</p>
           <div className="space-y-2">
             <button
               type="button"

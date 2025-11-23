@@ -4364,11 +4364,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\cv\\EV-Data-Analytics-Marketplace-vanthanhbe\\backend\\EVDataMarketplace.API\\EVDataMarketplace.API.csproj",
+      "projectUniqueName": "D:\\cv\\EV-Data-Analytics-Marketplace\\backend\\EVDataMarketplace.API\\EVDataMarketplace.API.csproj",
       "projectName": "EVDataMarketplace.API",
-      "projectPath": "D:\\cv\\EV-Data-Analytics-Marketplace-vanthanhbe\\backend\\EVDataMarketplace.API\\EVDataMarketplace.API.csproj",
+      "projectPath": "D:\\cv\\EV-Data-Analytics-Marketplace\\backend\\EVDataMarketplace.API\\EVDataMarketplace.API.csproj",
       "packagesPath": "C:\\Users\\KHOA\\.nuget\\packages\\",
-      "outputPath": "D:\\cv\\EV-Data-Analytics-Marketplace-vanthanhbe\\backend\\EVDataMarketplace.API\\obj\\",
+      "outputPath": "D:\\cv\\EV-Data-Analytics-Marketplace\\backend\\EVDataMarketplace.API\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\KHOA\\AppData\\Roaming\\NuGet\\NuGet.Config"

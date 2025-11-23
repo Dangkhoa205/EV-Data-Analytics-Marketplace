@@ -20,13 +20,13 @@ export default function Checkout() {
   const getPackageIcon = () => {
     switch (purchaseType) {
       case 'onetime':
-        return '📁'
-      case 'api':
-        return '⚡'
-      case 'subscription':
-        return '🔄'
-      default:
         return '📦'
+      case 'api':
+        return '🔑'
+      case 'subscription':
+        return '📊'
+      default:
+        return '🧭'
     }
   }
 
@@ -37,7 +37,7 @@ export default function Checkout() {
       case 'api':
         return 'Gói API - Truy cập qua API'
       case 'subscription':
-        return 'Gói Thuê bao - Theo dõi khu vực'
+        return 'Gói Thuê bao - Dashboard theo khu vực'
       default:
         return 'Gói mua'
     }
@@ -46,20 +46,19 @@ export default function Checkout() {
   const handlePayment = async () => {
     setCreating(true)
     try {
-      const paymentType = purchaseType === 'onetime' ? 'OneTimePurchase' : 
-                          purchaseType === 'api' ? 'APIPackage' : 
+      const paymentType = purchaseType === 'onetime' ? 'OneTimePurchase' :
+                          purchaseType === 'api' ? 'APIPackage' :
                           'Subscription'
 
       const paymentResponse = await paymentsApi.create({
         paymentType,
-        referenceId
+        referenceId,
       })
 
-      // Redirect to PayOS checkout
       if (paymentResponse.checkoutUrl) {
         window.location.href = paymentResponse.checkoutUrl
       } else {
-        alert('Lỗi: Không thể tạo payment link')
+        alert('Lỗi: Không thể tạo liên kết thanh toán')
       }
     } catch (error: any) {
       alert('Lỗi: ' + error.message)
@@ -112,23 +111,22 @@ export default function Checkout() {
               <div className="flex items-center justify-between pb-4 border-b border-gray-100">
                 <div className="text-gray-700">Tổng tiền</div>
                 <div className="text-2xl font-bold text-blue-600">
-                  {price?.toLocaleString('vi-VN')} đ
+                  {price?.toLocaleString('vi-VN')} ₫
                 </div>
               </div>
 
-              {/* Revenue Split Info */}
               <div className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl p-4">
                 <div className="text-xs font-semibold text-gray-600 mb-3">PHÂN CHIA DOANH THU</div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-white rounded-lg p-3">
                     <div className="text-xs text-gray-600 mb-1">Provider nhận</div>
                     <div className="font-bold text-green-600">70%</div>
-                    <div className="text-xs text-gray-500">{((price || 0) * 0.7).toLocaleString('vi-VN')} đ</div>
+                    <div className="text-xs text-gray-500">{((price || 0) * 0.7).toLocaleString('vi-VN')} ₫</div>
                   </div>
                   <div className="bg-white rounded-lg p-3">
                     <div className="text-xs text-gray-600 mb-1">Nền tảng</div>
                     <div className="font-bold text-blue-600">30%</div>
-                    <div className="text-xs text-gray-500">{((price || 0) * 0.3).toLocaleString('vi-VN')} đ</div>
+                    <div className="text-xs text-gray-500">{((price || 0) * 0.3).toLocaleString('vi-VN')} ₫</div>
                   </div>
                 </div>
               </div>
@@ -148,7 +146,7 @@ export default function Checkout() {
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                   </svg>
-                  Đang tạo payment link...
+                  Đang tạo liên kết thanh toán...
                 </span>
               ) : (
                 <span className="flex items-center justify-center gap-2">
@@ -168,7 +166,6 @@ export default function Checkout() {
             </button>
           </div>
 
-          {/* Payment Info */}
           <div className="mt-8 bg-blue-50 rounded-xl p-6 border border-blue-200">
             <h3 className="font-bold text-blue-900 mb-3 flex items-center gap-2">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -178,16 +175,16 @@ export default function Checkout() {
             </h3>
             <ul className="space-y-2 text-sm text-blue-800">
               <li className="flex items-start gap-2">
-                <span>✓</span>
-                <span>Hỗ trợ QR Code, chuyển khoản ngân hàng, ví điện tử</span>
+                <span>•</span>
+                <span>Hỗ trợ QR Code, chuyển khoản ngân hàng, và ví điện tử</span>
               </li>
               <li className="flex items-start gap-2">
-                <span>✓</span>
-                <span>Bảo mật SSL 256-bit, PCI DSS compliant</span>
+                <span>•</span>
+                <span>Bảo mật SSL 256-bit, đạt chuẩn PCI DSS</span>
               </li>
               <li className="flex items-start gap-2">
-                <span>✓</span>
-                <span>Xác nhận tức thì, tự động cập nhật purchase</span>
+                <span>•</span>
+                <span>Xác nhận tức thì, tự động cập nhật đơn mua</span>
               </li>
             </ul>
           </div>

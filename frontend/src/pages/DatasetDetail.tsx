@@ -6,7 +6,7 @@ import { datasetsApi } from '../api'
 export default function DatasetDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
-  
+
   const [dataset, setDataset] = useState<any>(null)
   const [loading, setLoading] = useState(true)
 
@@ -29,8 +29,8 @@ export default function DatasetDetail() {
   }
 
   const getProvinceName = (provinceId: number) => {
-    const provinces: any = { 1: 'Hà Nội', 2: 'Hồ Chí Minh', 3: 'Đà Nẵng' }
-    return provinces[provinceId] || 'Unknown'
+    const provinces: Record<number, string> = { 1: 'Hà Nội', 2: 'TP. Hồ Chí Minh', 3: 'Đà Nẵng' }
+    return provinces[provinceId] || 'Khác'
   }
 
   if (loading) {
@@ -48,7 +48,7 @@ export default function DatasetDetail() {
     return (
       <ConsumerLayout>
         <div className="max-w-7xl mx-auto px-4 py-12 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Dataset không tìm thấy</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Không tìm thấy dataset</h2>
           <button onClick={() => navigate('/')} className="text-blue-600 hover:text-blue-700">
             ← Quay lại Home
           </button>
@@ -77,7 +77,6 @@ export default function DatasetDetail() {
           <div className="grid lg:grid-cols-3 gap-8">
             {/* Main Content */}
             <div className="lg:col-span-2 space-y-6">
-              {/* Dataset Info */}
               <div className="bg-white rounded-2xl shadow-lg p-8 border border-gray-100">
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex-1">
@@ -112,7 +111,7 @@ export default function DatasetDetail() {
 
                 <div className="prose max-w-none">
                   <h2 className="text-lg font-bold text-gray-900 mb-3">Mô tả</h2>
-                  <p className="text-gray-700 leading-relaxed">{dataset.description || 'Không có mô tả chi tiết'}</p>
+                  <p className="text-gray-700 leading-relaxed">{dataset.description || 'Chưa có mô tả chi tiết'}</p>
                 </div>
 
                 {/* Metadata */}
@@ -165,8 +164,8 @@ export default function DatasetDetail() {
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
                       <div className="text-sm text-blue-900">
-                        Dataset này là một phần của bộ sưu tập dữ liệu {dataset.provinceId ? getProvinceName(dataset.provinceId) : 'EV'} của chúng tôi. 
-                        Mua dữ liệu theo địa điểm để truy cập.
+                        Dataset này là một phần của bộ dữ liệu {dataset.provinceId ? getProvinceName(dataset.provinceId) : 'EV'} của chúng tôi.
+                        Mua dữ liệu theo địa điểm để truy cập đầy đủ.
                       </div>
                     </div>
                   </div>
@@ -182,7 +181,7 @@ export default function DatasetDetail() {
                     <h3 className="font-semibold text-gray-900">Ba cách mua:</h3>
                     <div className="space-y-2 text-sm text-gray-600">
                       <div className="flex items-start gap-2">
-                        <span className="text-blue-600">📁</span>
+                        <span className="text-blue-600">📦</span>
                         <div>
                           <span className="font-medium text-gray-900">Data Package:</span> Tải CSV một lần theo tỉnh/quận
                         </div>
@@ -194,7 +193,7 @@ export default function DatasetDetail() {
                         </div>
                       </div>
                       <div className="flex items-start gap-2">
-                        <span className="text-blue-600">⚡</span>
+                        <span className="text-blue-600">🔑</span>
                         <div>
                           <span className="font-medium text-gray-900">API Package:</span> Truy cập lập trình qua API
                         </div>
@@ -203,8 +202,8 @@ export default function DatasetDetail() {
                   </div>
 
                   <div className="mt-6 pt-6 border-t border-gray-200">
-                    <Link 
-                      to="/" 
+                    <Link
+                      to="/"
                       className="text-gray-600 hover:text-gray-900 text-sm inline-flex items-center"
                     >
                       <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

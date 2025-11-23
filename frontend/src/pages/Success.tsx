@@ -7,7 +7,7 @@ export default function Success() {
   const [searchParams] = useSearchParams()
   const orderId = searchParams.get('orderId')
   const paymentId = searchParams.get('paymentId')
-  
+
   const [checkingStatus, setCheckingStatus] = useState(true)
   const [paymentStatus, setPaymentStatus] = useState<any>(null)
 
@@ -79,7 +79,7 @@ export default function Success() {
 
                 {/* Next Steps */}
                 <div className="bg-blue-50 rounded-xl p-6 border border-blue-200">
-                  <h3 className="font-bold text-blue-900 mb-3">🎉 Bước tiếp theo</h3>
+                  <h3 className="font-bold text-blue-900 mb-3">✅ Bước tiếp theo</h3>
                   <ul className="space-y-2 text-sm text-blue-800">
                     <li className="flex items-start gap-2">
                       <span className="font-bold">1.</span>
@@ -87,11 +87,11 @@ export default function Success() {
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="font-bold">2.</span>
-                      <span>Vào "Datasets của tôi" để xem và download</span>
+                      <span>Vào "Gói đã mua" để xem và tải xuống</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="font-bold">3.</span>
-                      <span>Bạn có thể download tối đa 5 lần</span>
+                      <span>Bạn có thể tải tối đa 5 lần</span>
                     </li>
                   </ul>
                 </div>
@@ -102,7 +102,7 @@ export default function Success() {
                     to="/my-purchases"
                     className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white px-6 py-4 rounded-xl font-bold text-center hover:shadow-lg transition-all"
                   >
-                    Xem Datasets của tôi →
+                    Xem gói đã mua →
                   </Link>
                   <Link
                     to="/"

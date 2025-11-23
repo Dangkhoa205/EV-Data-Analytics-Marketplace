@@ -6,6 +6,18 @@ interface AdminLayoutProps {
   children: React.ReactNode
 }
 
+const adminMenuItems = [
+  { path: '/admin/dashboard', label: 'Bảng tổng quan', icon: '📊', description: 'Tổng quan hệ thống' },
+  { path: '/admin/providers', label: 'Nhà cung cấp', icon: '🏢', description: 'Quản lý Data Providers' },
+  { path: '/admin/pricing', label: 'Giá bán', icon: '💵', description: 'Thiết lập giá Data/Dashboard/API' },
+  { path: '/admin/moderation', label: 'Kiểm duyệt', icon: '👀', description: 'Duyệt dataset từ Provider' },
+  { path: '/admin/payouts', label: 'Thanh toán', icon: '💸', description: 'Doanh thu & chi trả cho Provider' },
+]
+
+const moderatorMenuItems = [
+  { path: '/admin/moderation', label: 'Kiểm duyệt', icon: '👀', description: 'Duyệt dataset từ Provider' },
+]
+
 export default function AdminLayout({ children }: AdminLayoutProps) {
   const location = useLocation()
   const { user, logout } = useAuth()
@@ -17,24 +29,9 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     navigate('/login')
   }
 
-  // Menu cho Admin - full access
-  const adminMenuItems = [
-    { path: '/admin/dashboard', label: 'Dashboard', icon: '📊', description: 'Tổng quan hệ thống' },
-    { path: '/admin/providers', label: 'Providers', icon: '👥', description: 'Quản lý Data Providers' },
-    { path: '/admin/pricing', label: 'Quản lý giá', icon: '💰', description: 'Pricing: Data/Subscription/API Packages' },
-    { path: '/admin/moderation', label: 'Kiểm duyệt', icon: '✅', description: 'Duyệt datasets từ Provider' },
-    { path: '/admin/payouts', label: 'Thanh toán', icon: '💸', description: 'Revenue & Payouts cho Provider' },
-  ]
-
-  // Menu cho Moderator - chỉ kiểm duyệt
-  const moderatorMenuItems = [
-    { path: '/admin/moderation', label: 'Kiểm duyệt', icon: '✅', description: 'Duyệt datasets từ Provider' },
-  ]
-
-  // Chọn menu dựa trên role
   const menuItems = user?.role === 'Moderator' ? moderatorMenuItems : adminMenuItems
-  const panelTitle = user?.role === 'Moderator' ? 'Moderator Panel' : 'Admin Panel'
-  const panelIcon = user?.role === 'Moderator' ? '🔍' : '👑'
+  const panelTitle = user?.role === 'Moderator' ? 'Bảng Moderator' : 'Bảng Admin'
+  const panelIcon = user?.role === 'Moderator' ? '🛡️' : '⚙️'
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
@@ -53,12 +50,12 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                   </div>
                 </Link>
                 <button onClick={() => setSidebarOpen(false)} className="text-indigo-300 hover:text-white text-xl">
-                  ‹
+                  ⏴
                 </button>
               </>
             ) : (
               <button onClick={() => setSidebarOpen(true)} className="text-indigo-300 hover:text-white mx-auto text-xl">
-                ›
+                ⏵
               </button>
             )}
           </div>
@@ -97,19 +94,19 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="text-sm font-semibold truncate">{user?.fullName}</div>
-                    <div className="text-xs text-indigo-300">Administrator</div>
+                    <div className="text-xs text-indigo-300">Quản trị viên</div>
                   </div>
                 </div>
                 <button
                   onClick={handleLogout}
                   className="w-full px-3 py-2 text-sm bg-white/10 hover:bg-white/20 rounded-lg transition-colors"
                 >
-                  🚪 Đăng xuất
+                  Đăng xuất
                 </button>
               </div>
             ) : (
-              <button onClick={handleLogout} className="w-full py-2 text-2xl hover:bg-white/10 rounded-lg">
-                🚪
+              <button onClick={handleLogout} className="w-full py-2 text-2xl hover:bg-white/10 rounded-lg" title="Đăng xuất">
+                ↪
               </button>
             )}
           </div>
@@ -124,12 +121,14 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
             <span className="text-2xl">{panelIcon}</span>
             <div>
               <h1 className="text-xl font-bold text-gray-800">{panelTitle}</h1>
-              <div className="text-xs text-gray-500">{user?.role === 'Moderator' ? 'Kiểm duyệt datasets' : 'Quản lý nền tảng EV Data'}</div>
+              <div className="text-xs text-gray-500">
+                {user?.role === 'Moderator' ? 'Kiểm duyệt datasets' : 'Quản lý nền tảng EV Data'}
+              </div>
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <div className="text-sm">
-              <div className="text-gray-500">Logged in as</div>
+            <div className="text-sm text-right">
+              <div className="text-gray-500">Đăng nhập với</div>
               <div className="font-semibold text-gray-800">{user?.email}</div>
             </div>
           </div>
@@ -143,4 +142,3 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
     </div>
   )
 }
-

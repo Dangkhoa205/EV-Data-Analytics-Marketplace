@@ -15,12 +15,12 @@ export default function ConsumerLayout({ children }: ConsumerLayoutProps) {
     logout()
     navigate('/login')
   }
-  
+
   const navItems = [
     { path: '/', label: 'Trang chủ' },
-    { path: '/my-purchases', label: 'Dữ liệu đã mua' },
+    { path: '/my-purchases', label: 'Gói đã mua' },
   ]
-  
+
   return (
     <div className="min-h-screen flex flex-col bg-gradient-to-br from-gray-50 to-blue-50">
       {/* Sticky Navigation */}
@@ -30,7 +30,7 @@ export default function ConsumerLayout({ children }: ConsumerLayoutProps) {
             {/* Logo - Attractive */}
             <Link to="/" className="flex items-center space-x-3 group">
               <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-transform">
-                <span className="text-white text-xl font-bold">⚡</span>
+                <span className="text-white text-xl font-bold">EV</span>
               </div>
               <div>
                 <div className="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
@@ -100,12 +100,12 @@ export default function ConsumerLayout({ children }: ConsumerLayoutProps) {
             <div className="md:col-span-2">
               <div className="flex items-center space-x-2 mb-4">
                 <div className="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
-                  <span className="text-2xl">⚡</span>
+                  <span className="text-2xl font-bold text-blue-700">EV</span>
                 </div>
                 <span className="text-xl font-bold">EV Charging Data</span>
               </div>
               <p className="text-blue-200 mb-4">
-                Nền tảng dữ liệu trạm sạc xe điện Việt Nam. Cung cấp thông tin phân tích trạm sạc, lượt sử dụng, và xu hướng.
+                Nền tảng dữ liệu trạm sạc xe điện tại Việt Nam. Cung cấp thông tin phân tích trạm sạc, lượt sử dụng và xu hướng thị trường.
               </p>
             </div>
 
@@ -116,7 +116,7 @@ export default function ConsumerLayout({ children }: ConsumerLayoutProps) {
                 <li><Link to="/buy-data" className="hover:text-white transition-colors">Mua dữ liệu</Link></li>
                 <li><Link to="/buy-subscription" className="hover:text-white transition-colors">Đăng ký Dashboard</Link></li>
                 <li><Link to="/buy-api" className="hover:text-white transition-colors">Mua gói API</Link></li>
-                <li><Link to="/my-purchases" className="hover:text-white transition-colors">Dữ liệu đã mua</Link></li>
+                <li><Link to="/my-purchases" className="hover:text-white transition-colors">Gói đã mua</Link></li>
               </ul>
             </div>
 
@@ -132,7 +132,7 @@ export default function ConsumerLayout({ children }: ConsumerLayoutProps) {
           </div>
 
           <div className="border-t border-blue-800 pt-6 text-center text-blue-300">
-            <p>© 2025 EV Charging Data Platform. All rights reserved.</p>
+            <p>© 2025 EV Charging Data Platform. Đã đăng ký bản quyền.</p>
           </div>
         </div>
       </footer>

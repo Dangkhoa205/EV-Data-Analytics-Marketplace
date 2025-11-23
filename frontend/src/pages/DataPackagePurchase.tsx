@@ -6,17 +6,14 @@ import { DataPackagePreview, Province, District } from '../types'
 export default function DataPackagePurchase() {
   const navigate = useNavigate()
 
-  // Data from backend
   const [provinces, setProvinces] = useState<Province[]>([])
   const [districts, setDistricts] = useState<District[]>([])
 
-  // Selection state
   const [provinceId, setProvinceId] = useState<number | null>(null)
   const [districtId, setDistrictId] = useState<number | undefined>()
   const [startDate, setStartDate] = useState('')
   const [endDate, setEndDate] = useState('')
 
-  // Preview state
   const [preview, setPreview] = useState<DataPackagePreview | null>(null)
   const [provinceData, setProvinceData] = useState<Record<number, { totalRecords: number; loading: boolean }>>({})
   const [loading, setLoading] = useState(false)
@@ -53,7 +50,7 @@ export default function DataPackagePurchase() {
       setProvinces(data)
     } catch (err) {
       console.error('Failed to fetch provinces:', err)
-      setError('Failed to load provinces')
+      setError('Không thể tải danh sách tỉnh thành')
     } finally {
       setLoadingProvinces(false)
     }
@@ -71,7 +68,7 @@ export default function DataPackagePurchase() {
   const fetchProvinceData = async (id: number) => {
     setProvinceData(prev => ({
       ...prev,
-      [id]: { totalRecords: 0, loading: true }
+      [id]: { totalRecords: 0, loading: true },
     }))
 
     try {
@@ -80,12 +77,12 @@ export default function DataPackagePurchase() {
       })
       setProvinceData(prev => ({
         ...prev,
-        [id]: { totalRecords: previewData.totalRecords, loading: false }
+        [id]: { totalRecords: previewData.totalRecords, loading: false },
       }))
     } catch (err) {
       setProvinceData(prev => ({
         ...prev,
-        [id]: { totalRecords: 0, loading: false }
+        [id]: { totalRecords: 0, loading: false },
       }))
     }
   }
@@ -106,7 +103,7 @@ export default function DataPackagePurchase() {
       setPreview(previewData)
     } catch (err: any) {
       console.error('Preview error:', err)
-      setError(err.response?.data?.message || 'Failed to preview data')
+      setError(err.response?.data?.message || 'Không thể xem trước dữ liệu')
       setPreview(null)
     } finally {
       setLoading(false)
@@ -139,7 +136,7 @@ export default function DataPackagePurchase() {
       }
     } catch (err: any) {
       console.error('Purchase error:', err)
-      setError(err.response?.data?.message || 'Failed to create purchase')
+      setError(err.response?.data?.message || 'Không thể tạo đơn mua dữ liệu')
       setPurchasing(false)
     }
   }
@@ -152,7 +149,7 @@ export default function DataPackagePurchase() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading...</p>
+          <p className="text-gray-600">Đang tải...</p>
         </div>
       </div>
     )
@@ -171,12 +168,12 @@ export default function DataPackagePurchase() {
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
-              <span>Back to Home</span>
+              <span>Về trang chủ</span>
             </button>
             <div className="flex-1 text-center">
-              <h1 className="text-xl font-bold text-gray-900">Purchase Data Package</h1>
+              <h1 className="text-xl font-bold text-gray-900">Mua gói dữ liệu</h1>
             </div>
-            <div className="w-24"></div> {/* Spacer for centering */}
+            <div className="w-24"></div>
           </div>
         </div>
       </div>
@@ -189,7 +186,7 @@ export default function DataPackagePurchase() {
             {/* Province Selection */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Select Province <span className="text-red-500">*</span>
+                Chọn tỉnh/thành <span className="text-red-500">*</span>
               </label>
               <select
                 value={provinceId || ''}
@@ -200,7 +197,7 @@ export default function DataPackagePurchase() {
                 }}
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-blue-500 focus:border-transparent"
               >
-                <option value="">-- Choose a province --</option>
+                <option value="">-- Chọn tỉnh/thành --</option>
                 {provinces.map(province => (
                   <option key={province.provinceId} value={province.provinceId}>
                     {province.name}
@@ -208,17 +205,16 @@ export default function DataPackagePurchase() {
                 ))}
               </select>
 
-              {/* Province Info */}
               {selectedProvince && selectedProvinceData && (
                 <div className="mt-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-sm text-blue-600 font-medium">Available Data</div>
+                      <div className="text-sm text-blue-600 font-medium">Dữ liệu hiện có</div>
                       <div className="text-2xl font-bold text-blue-900">
                         {selectedProvinceData.loading ? (
-                          'Loading...'
+                          'Đang tải...'
                         ) : (
-                          `${selectedProvinceData.totalRecords.toLocaleString()} records`
+                          `${selectedProvinceData.totalRecords.toLocaleString()} bản ghi`
                         )}
                       </div>
                     </div>
@@ -236,14 +232,14 @@ export default function DataPackagePurchase() {
             {districts.length > 0 && (
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  District (Optional)
+                  Quận/Huyện (không bắt buộc)
                 </label>
                 <select
                   value={districtId || ''}
                   onChange={(e) => setDistrictId(e.target.value ? Number(e.target.value) : undefined)}
                   className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                 >
-                  <option value="">All districts in {selectedProvince?.name}</option>
+                  <option value="">Tất cả quận/huyện của {selectedProvince?.name}</option>
                   {districts.map(district => (
                     <option key={district.districtId} value={district.districtId}>
                       {district.name}
@@ -256,7 +252,7 @@ export default function DataPackagePurchase() {
             {/* Date Range */}
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">
-                Date Range (Optional)
+                Khoảng thời gian (không bắt buộc)
               </label>
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -264,7 +260,7 @@ export default function DataPackagePurchase() {
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    placeholder="Start date"
+                    placeholder="Từ ngày"
                     className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                 </div>
@@ -273,7 +269,7 @@ export default function DataPackagePurchase() {
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    placeholder="End date"
+                    placeholder="Đến ngày"
                     className="w-full border border-gray-300 rounded-lg px-4 py-3 text-base focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   />
                 </div>
@@ -287,13 +283,12 @@ export default function DataPackagePurchase() {
                   }}
                   className="mt-2 text-sm text-blue-600 hover:text-blue-800"
                 >
-                  Clear filters
+                  Xóa bộ lọc
                 </button>
               )}
             </div>
           </div>
 
-          {/* Error Message */}
           {error && (
             <div className="mt-6 p-4 bg-red-50 border border-red-200 rounded-lg">
               <div className="flex items-start gap-3">
@@ -305,47 +300,44 @@ export default function DataPackagePurchase() {
             </div>
           )}
 
-          {/* Loading State */}
           {loading && provinceId && (
             <div className="mt-6 py-12 flex flex-col items-center justify-center">
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mb-4"></div>
-              <p className="text-gray-600">Loading preview...</p>
+              <p className="text-gray-600">Đang tải bản xem trước...</p>
             </div>
           )}
 
-          {/* Preview Data */}
           {!loading && preview && provinceId && (
             <div className="mt-6 space-y-4">
               <div className="border-t border-gray-200 pt-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Data Preview</h3>
+                <h3 className="text-lg font-semibold text-gray-900 mb-4">Xem trước dữ liệu</h3>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                   <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
-                    <div className="text-sm text-blue-600 font-medium mb-1">Total Records</div>
+                    <div className="text-sm text-blue-600 font-medium mb-1">Tổng số bản ghi</div>
                     <div className="text-3xl font-bold text-blue-900">
                       {preview.totalRecords.toLocaleString()}
                     </div>
                   </div>
 
                   <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
-                    <div className="text-sm text-gray-600 font-medium mb-1">Price per Row</div>
+                    <div className="text-sm text-gray-600 font-medium mb-1">Giá mỗi dòng</div>
                     <div className="text-3xl font-bold text-gray-900">
                       {preview.pricePerRow} ₫
                     </div>
                   </div>
 
                   <div className="bg-green-50 p-4 rounded-lg border-2 border-green-300">
-                    <div className="text-sm text-green-600 font-medium mb-1">Total Price</div>
+                    <div className="text-sm text-green-600 font-medium mb-1">Tổng giá</div>
                     <div className="text-3xl font-bold text-green-900">
                       {preview.totalPrice.toLocaleString()} ₫
                     </div>
                   </div>
                 </div>
 
-                {/* Sample Data */}
                 {preview.sampleRecords && preview.sampleRecords.length > 0 && (
                   <div className="mb-6">
-                    <h4 className="text-sm font-semibold text-gray-700 mb-3">Sample Data (First 3 Records)</h4>
+                    <h4 className="text-sm font-semibold text-gray-700 mb-3">Mẫu dữ liệu (3 bản ghi đầu tiên)</h4>
                     <div className="bg-gray-50 rounded-lg p-4 space-y-3">
                       {preview.sampleRecords.slice(0, 3).map((record, idx) => (
                         <div key={idx} className="pb-3 border-b border-gray-200 last:border-0">
@@ -364,7 +356,6 @@ export default function DataPackagePurchase() {
                   </div>
                 )}
 
-                {/* Purchase Button */}
                 <button
                   onClick={handlePurchase}
                   disabled={purchasing || preview.totalRecords === 0}
@@ -376,25 +367,24 @@ export default function DataPackagePurchase() {
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
-                      Processing Payment...
+                      Đang xử lý thanh toán...
                     </span>
                   ) : (
-                    `Purchase for ${preview.totalPrice.toLocaleString()} ₫`
+                    `Thanh toán ${preview.totalPrice.toLocaleString()} ₫`
                   )}
                 </button>
               </div>
             </div>
           )}
 
-          {/* Empty State */}
           {!provinceId && (
             <div className="mt-6 py-12 text-center">
               <svg className="w-20 h-20 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
               </svg>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Select a Province to Get Started</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Chọn tỉnh/thành để bắt đầu</h3>
               <p className="text-gray-600">
-                Choose a province from the dropdown above to view available data and pricing
+                Hãy chọn tỉnh/thành ở trên để xem dữ liệu và giá
               </p>
             </div>
           )}

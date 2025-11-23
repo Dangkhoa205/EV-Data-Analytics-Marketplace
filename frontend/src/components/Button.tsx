@@ -55,7 +55,7 @@ export const Button: React.FC<ButtonProps> = ({
       {loading ? (
         <>
           <Spinner size="sm" />
-          <span>Loading...</span>
+          <span>Đang tải...</span>
         </>
       ) : (
         <>

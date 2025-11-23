@@ -17,10 +17,10 @@ export default function Home() {
       const datasets = await datasetsApi.getAll()
       setStats({
         datasets: datasets.length,
-        provinces: 3 // Hanoi, HCMC, Danang
+        provinces: 3, // Hà Nội, TP.HCM, Đà Nẵng
       })
     } catch (error) {
-      console.error('Failed to load data:', error)
+      console.error('Không thể tải dữ liệu:', error)
     } finally {
       setLoading(false)
     }
@@ -40,11 +40,11 @@ export default function Home() {
               <h1 className="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
                 Mua dữ liệu trạm sạc <br />
                 <span className="bg-gradient-to-r from-blue-200 to-cyan-200 bg-clip-text text-transparent">
-                  Theo địa điểm
+                  Theo địa điểm bạn chọn
                 </span>
               </h1>
               <p className="text-xl text-blue-100 mb-8 max-w-3xl mx-auto leading-relaxed">
-                Truy cập dữ liệu EV theo tỉnh thành, quận huyện. Chọn khu vực cần thiết, 
+                Truy cập dữ liệu EV theo tỉnh thành, quận huyện. Chọn khu vực cần thiết,
                 nhận dữ liệu từ nhiều nhà cung cấp trong một gói mua.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
@@ -126,11 +126,11 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-bold mb-3">Mua theo địa điểm</h3>
                 <p className="text-gray-600">
-                  Chọn tỉnh thành và quận huyện, nhận dữ liệu gộp từ nhiều nhà cung cấp. 
+                  Chọn tỉnh thành và quận huyện, nhận dữ liệu gộp từ nhiều nhà cung cấp.
                   Thanh toán một lần, tải CSV ngay.
                 </p>
               </div>
-              
+
               <Link to="/buy-subscription" className="bg-white rounded-2xl shadow-lg p-8 text-center hover:shadow-xl transition-all hover:scale-105 block">
                 <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-bold mb-3">Dashboard thời gian thực</h3>
                 <p className="text-gray-600 mb-4">
-                  Thuê bao theo tháng để theo dõi xu hướng sạc xe điện. 
+                  Thuê bao theo tháng để theo dõi xu hướng sạc xe điện.
                   Biểu đồ trực quan, cập nhật liên tục cho khu vực của bạn.
                 </p>
                 <span className="text-green-600 font-semibold inline-flex items-center">
@@ -149,7 +149,7 @@ export default function Home() {
                   </svg>
                 </span>
               </Link>
-              
+
               <div className="bg-white rounded-2xl shadow-lg p-8 text-center hover:shadow-xl transition-shadow">
                 <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <svg className="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -158,8 +158,8 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-bold mb-3">Truy cập qua API</h3>
                 <p className="text-gray-600">
-                  Tích hợp vào hệ thống của bạn. Mua gói API calls, 
-                  nhận API key, truy vấn dữ liệu theo lập trình.
+                  Tích hợp vào hệ thống của bạn. Mua gói API calls,
+                  nhận API key và truy vấn dữ liệu theo lập trình.
                 </p>
               </div>
             </div>

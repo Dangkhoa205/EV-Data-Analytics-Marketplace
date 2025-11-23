@@ -27,7 +27,6 @@ export default function Register() {
     e.preventDefault()
     setError('')
 
-    // Validation
     if (formData.password !== confirmPassword) {
       setError('Mật khẩu xác nhận không khớp')
       return
@@ -41,7 +40,6 @@ export default function Register() {
     setLoading(true)
 
     try {
-      // Remove optional empty fields
       const dataToSend: RegisterRequest = {
         fullName: formData.fullName,
         email: formData.email,
@@ -57,8 +55,7 @@ export default function Register() {
       }
 
       await register(dataToSend)
-      
-      // Navigate based on role
+
       const userData = JSON.parse(localStorage.getItem('user') || '{}')
       if (userData.role === 'DataProvider') {
         navigate('/provider/dashboard')
@@ -78,7 +75,7 @@ export default function Register() {
         {/* Logo & Title */}
         <div className="text-center mb-6">
           <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full mb-4">
-            <span className="text-3xl">⚡</span>
+            <span className="text-3xl font-bold text-white">EV</span>
           </div>
           <h1 className="text-3xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
             Đăng ký tài khoản
@@ -90,7 +87,7 @@ export default function Register() {
         {error && (
           <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">
             <div className="flex items-center gap-2">
-              <span>❌</span>
+              <span>⚠️</span>
               <span>{error}</span>
             </div>
           </div>
@@ -98,7 +95,6 @@ export default function Register() {
 
         {/* Register Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Full Name */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               Họ và tên *
@@ -114,7 +110,6 @@ export default function Register() {
             />
           </div>
 
-          {/* Email */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               Email *
@@ -130,7 +125,6 @@ export default function Register() {
             />
           </div>
 
-          {/* Role */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               Loại tài khoản *
@@ -147,7 +141,6 @@ export default function Register() {
             </select>
           </div>
 
-          {/* Provider Fields */}
           {formData.role === 'DataProvider' && (
             <>
               <div>
@@ -180,7 +173,6 @@ export default function Register() {
             </>
           )}
 
-          {/* Consumer Fields */}
           {formData.role === 'DataConsumer' && (
             <div>
               <label className="block text-sm font-semibold text-gray-700 mb-2">
@@ -197,7 +189,6 @@ export default function Register() {
             </div>
           )}
 
-          {/* Password */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               Mật khẩu *
@@ -214,7 +205,6 @@ export default function Register() {
             />
           </div>
 
-          {/* Confirm Password */}
           <div>
             <label className="block text-sm font-semibold text-gray-700 mb-2">
               Xác nhận mật khẩu *
@@ -229,7 +219,6 @@ export default function Register() {
             />
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={loading}
@@ -239,7 +228,6 @@ export default function Register() {
           </button>
         </form>
 
-        {/* Login Link */}
         <div className="mt-6 text-center text-sm text-gray-600">
           Đã có tài khoản?{' '}
           <Link to="/login" className="text-blue-600 hover:text-blue-700 font-semibold">
@@ -250,4 +238,3 @@ export default function Register() {
     </div>
   )
 }
-

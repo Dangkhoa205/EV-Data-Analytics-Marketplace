@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "wtzI86ghCcFRFccSo3xXvCN/Ej0isjrR0yzk2l/jQKnzHSYbqfVZtS6VAlSHLw567ByOEZSvvHKNMbRjdqFyrw==",
+  "dgSpecHash": "nE83ETlp/QIuc7cSKSjeNwr1vOoBGimx0jpdGTe4tveB7eqnCytNFsy6qE/EtzXXtNzLakzC9zRO2QmxdRSfuw==",
   "success": true,
-  "projectFilePath": "D:\\cv\\EV-Data-Analytics-Marketplace-vanthanhbe\\backend\\EVDataMarketplace.API\\EVDataMarketplace.API.csproj",
+  "projectFilePath": "D:\\cv\\EV-Data-Analytics-Marketplace\\backend\\EVDataMarketplace.API\\EVDataMarketplace.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\KHOA\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\KHOA\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
